@@ -1,0 +1,555 @@
+{
+  "version": 1,
+  "author": "Praktikum IoT",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-text",
+      "id": "txt_title",
+      "top": -326.4,
+      "left": -96,
+      "attrs": { "text": "SMART HOME IoT - 16 SUBSISTEM (ESP32 WOKWI)" }
+    },
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 120, "left": -10, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -233.6,
+      "left": -100,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_lcd_1",
+      "top": -299.8,
+      "left": -92,
+      "attrs": { "text": "[#15] LCD 16x2 I2C (Alamat 0x27)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_lcd_2",
+      "top": -280.6,
+      "left": -92,
+      "attrs": { "text": "Tampilan status lokal 4 halaman (D21/D22)" }
+    },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": -220, "left": -400, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "txt_pir_1",
+      "top": -195,
+      "left": -690,
+      "attrs": { "text": "[#2/#5] Sensor Gerak (PIR)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_pir_2",
+      "top": -177,
+      "left": -690,
+      "attrs": { "text": "Deteksi gerak & intrusi (D32)" }
+    },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr", "top": -70, "left": -440, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "txt_ldr_1",
+      "top": -60,
+      "left": -690,
+      "attrs": { "text": "[#9] Sensor Cahaya (LDR)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_ldr_2",
+      "top": -42,
+      "left": -690,
+      "attrs": { "text": "Ukur cahaya utk tirai (VP/36)" }
+    },
+    { "type": "wokwi-gas-sensor", "id": "gas", "top": 60, "left": -430, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "txt_gas_1",
+      "top": 72,
+      "left": -690,
+      "attrs": { "text": "[#7] Gas & Asap (MQ-2)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_gas_2",
+      "top": 90,
+      "left": -690,
+      "attrs": { "text": "Deteksi asap/gas bocor (VN/39)" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_energy",
+      "top": 195,
+      "left": -400,
+      "attrs": { "label": "Energy (A)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_pot_e_1",
+      "top": 215,
+      "left": -690,
+      "attrs": { "text": "[#3] Sensor Arus (Pot 1)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_pot_e_2",
+      "top": 233,
+      "left": -690,
+      "attrs": { "text": "Simulasi beban 0-10A/kWh (D34)" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_soil",
+      "top": 344.3,
+      "left": -403.4,
+      "attrs": { "label": "Soil (%)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_pot_s_1",
+      "top": 355,
+      "left": -690,
+      "attrs": { "text": "[#12] Tanah Lembap (Pot 2)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_pot_s_2",
+      "top": 373,
+      "left": -690,
+      "attrs": { "text": "Simulasi lembap tanah (D35)" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_door",
+      "top": 410,
+      "left": -210,
+      "attrs": { "label": "Door" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_swd_1",
+      "top": 470.4,
+      "left": -249.6,
+      "attrs": { "text": "[#6] Pintu (D14)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_swd_2",
+      "top": 488.4,
+      "left": -249.6,
+      "attrs": { "text": "Simulasi reed switch" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_window",
+      "top": 410,
+      "left": -55,
+      "attrs": { "label": "Window" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_sww_1",
+      "top": 470.4,
+      "left": -94.6,
+      "attrs": { "text": "[#6] Jendela (D15)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_sww_2",
+      "top": 488.4,
+      "left": -94.6,
+      "attrs": { "text": "Simulasi reed switch" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_trash",
+      "top": 400,
+      "left": 105,
+      "attrs": { "color": "green", "label": "Trash IR" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_btnt_1",
+      "top": 470.4,
+      "left": 70.4,
+      "attrs": { "text": "[#13] Trash IR (D13)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_btnt_2",
+      "top": 488.4,
+      "left": 67.6,
+      "attrs": { "text": "Picu buka tutup sampah" }
+    },
+    { "type": "wokwi-dht22", "id": "dht", "top": -210.9, "left": 282.6, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "txt_dht_1",
+      "top": -252,
+      "left": 250,
+      "attrs": { "text": "[#8] DHT22 (D4)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_dht_2",
+      "top": -234,
+      "left": 250,
+      "attrs": { "text": "Sensor suhu & kelembapan" }
+    },
+    { "type": "wokwi-hc-sr04", "id": "ultra_tank", "top": -40, "left": 240, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "txt_ult_1",
+      "top": -48,
+      "left": 412.8,
+      "attrs": { "text": "[#11] Ultrasonik HC-SR04" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_ult_2",
+      "top": -28.8,
+      "left": 412.8,
+      "attrs": { "text": "Ukur level tandon (D5/D18)" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bzr",
+      "top": 98.4,
+      "left": 280.2,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_bzr_1",
+      "top": 76,
+      "left": 240,
+      "attrs": { "text": "[#5/#7] Buzzer Alarm (D23)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_bzr_2",
+      "top": 94,
+      "left": 240,
+      "attrs": { "text": "Alarm intrusi & gas bocor" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "srv_door",
+      "top": 238,
+      "left": 249.6,
+      "attrs": { "label": "Door Lock" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_srvd_1",
+      "top": 208,
+      "left": 250,
+      "attrs": { "text": "[#4] Servo Kunci Pintu (D25)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_srvd_2",
+      "top": 226,
+      "left": 250,
+      "attrs": { "text": "0=Kunci, 90=Buka (PIN)" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "srv_curtain",
+      "top": 360,
+      "left": 250,
+      "attrs": { "label": "Curtain" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_srvc_1",
+      "top": 323,
+      "left": 250,
+      "attrs": { "text": "[#9] Servo Tirai (D26)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_srvc_2",
+      "top": 326.4,
+      "left": 412.8,
+      "attrs": { "text": "0=Tutup, 90=Buka" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "srv_trash",
+      "top": 475,
+      "left": 250,
+      "attrs": { "label": "Trash Lid" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_srvt_1",
+      "top": 438,
+      "left": 250,
+      "attrs": { "text": "[#13] Servo Tempat Sampah (D27)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_srvt_2",
+      "top": 456,
+      "left": 250,
+      "attrs": { "text": "Tutup otomatis setelah 4 detik" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_light",
+      "top": -165,
+      "left": 510,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_light",
+      "top": -190,
+      "left": 585,
+      "attrs": { "color": "yellow", "label": "Light" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_ll_1",
+      "top": -182,
+      "left": 635,
+      "attrs": { "text": "[#1] Lampu Utama (D2)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_ll_2",
+      "top": -164,
+      "left": 635,
+      "attrs": { "text": "Kontrol manual/suara/jadwal" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_motion",
+      "top": -75,
+      "left": 510,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_motion",
+      "top": -100,
+      "left": 585,
+      "attrs": { "color": "white", "label": "Motion" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_lm_1",
+      "top": -92,
+      "left": 635,
+      "attrs": { "text": "[#2] Lampu Gerak (D12)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_lm_2",
+      "top": -74,
+      "left": 635,
+      "attrs": { "text": "Nyala 5 dtk saat PIR aktif" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_ac",
+      "top": 15,
+      "left": 510,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ac",
+      "top": -10,
+      "left": 585,
+      "attrs": { "color": "blue", "label": "AC" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_lac_1",
+      "top": -2,
+      "left": 635,
+      "attrs": { "text": "[#8] AC / Pendingin (RX2)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_lac_2",
+      "top": 16,
+      "left": 635,
+      "attrs": { "text": "Auto: >28C ON, <25.5C OFF" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_fan",
+      "top": 105,
+      "left": 510,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_fan",
+      "top": 80,
+      "left": 585,
+      "attrs": { "color": "lime", "label": "Fan" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_lf_1",
+      "top": 88,
+      "left": 635,
+      "attrs": { "text": "[#10] Exhaust Fan (TX2)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_lf_2",
+      "top": 106,
+      "left": 635,
+      "attrs": { "text": "Ventilasi gas/suhu/lembap" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_tank",
+      "top": 195,
+      "left": 510,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_tank",
+      "top": 170,
+      "left": 585,
+      "attrs": { "color": "cyan", "label": "TankPump" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_lt_1",
+      "top": 178,
+      "left": 635,
+      "attrs": { "text": "[#11] Pompa Tandon (D19)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_lt_2",
+      "top": 196,
+      "left": 635,
+      "attrs": { "text": "Auto: <25% ON, >=90% OFF" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_soil",
+      "top": 285,
+      "left": 510,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_soil",
+      "top": 260,
+      "left": 585,
+      "attrs": { "color": "orange", "label": "SoilPump" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_ls_1",
+      "top": 268,
+      "left": 635,
+      "attrs": { "text": "[#12] Pompa Tanaman (D33)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_ls_2",
+      "top": 286,
+      "left": 635,
+      "attrs": { "text": "Auto: <35% ON, >=70% OFF" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_sys_1",
+      "top": 374.4,
+      "left": 508.8,
+      "attrs": { "text": "[#14] Voice: Web Speech API + MQTT" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_sys_2",
+      "top": 393,
+      "left": 510,
+      "attrs": { "text": "[#16] Jadwal: NTP WIB (UTC+7)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_sys_3",
+      "top": 411,
+      "left": 510,
+      "attrs": { "text": "Default boot: Semua sistem & auto OFF" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "lcd:GND", "esp:GND.2", "black", [ "h-28.8", "v470.6" ] ],
+    [ "lcd:VCC", "esp:VIN", "red", [ "h-9.6", "v470.6" ] ],
+    [ "lcd:SDA", "esp:D21", "green", [ "h-38.4", "v-67", "h360", "v432.5" ] ],
+    [ "lcd:SCL", "esp:D22", "purple", [ "h-19.2", "v-66.9", "h326.4", "v394" ] ],
+    [ "pir:VCC", "esp:3V3", "red", [ "v36.8", "h546.22", "v369.7" ] ],
+    [ "pir:GND", "esp:GND.1", "black", [ "v51.2", "h517.16", "v345.8" ] ],
+    [ "pir:OUT", "esp:D32", "yellow", [ "h238.88", "v320.2" ] ],
+    [ "ldr:VCC", "esp:3V3", "red", [ "h383.2", "v332.5" ] ],
+    [ "ldr:GND", "esp:GND.1", "black", [ "h392.8", "v313" ] ],
+    [ "ldr:AO", "esp:VP", "orange", [ "h124", "v178.5" ] ],
+    [ "gas:VCC", "esp:VIN", "red", [] ],
+    [ "gas:GND", "esp:GND.1", "black", [ "h437", "v172.5" ] ],
+    [ "gas:AOUT", "esp:VN", "brown", [] ],
+    [ "pot_energy:VCC", "esp:3V3", "red", [ "v72.5", "h504.6", "v-57.5" ] ],
+    [ "pot_energy:GND", "esp:GND.1", "black", [ "v62.9", "h505.4", "v-57.4" ] ],
+    [ "pot_energy:SIG", "esp:D34", "gold", [ "v24.5", "h217", "v-114.9" ] ],
+    [ "pot_soil:VCC", "esp:3V3", "red", [] ],
+    [ "pot_soil:GND", "esp:GND.1", "black", [ "v48", "h556.8", "v-191.8" ] ],
+    [ "pot_soil:SIG", "esp:D35", "orange", [ "v38.4", "h268.4", "v-268.3" ] ],
+    [ "sw_door:1", "esp:GND.1", "black", [ "v16.8", "h376.3", "v-191.8" ] ],
+    [ "sw_door:2", "esp:D14", "magenta", [ "h40.4", "v-204" ] ],
+    [ "sw_window:1", "esp:GND.2", "black", [ "h-18.7", "v-175" ] ],
+    [ "sw_window:2", "esp:D15", "violet", [ "v26.4", "h269.4", "v-210.9" ] ],
+    [ "btn_trash:1.l", "esp:D13", "green", [] ],
+    [ "btn_trash:2.l", "esp:GND.1", "black", [ "h0.6", "v-163" ] ],
+    [ "dht:VCC", "esp:3V3", "red", [ "h-67.2", "v57.6", "h-73.4", "v316.9" ] ],
+    [ "dht:GND", "esp:GND.2", "black", [ "v28.8", "h-371", "v336.2" ] ],
+    [ "dht:SDA", "esp:D4", "cyan", [ "v85.5", "h-178.9", "v249.6" ] ],
+    [ "ultra_tank:VCC", "esp:VIN", "red", [ "v-6.5", "h-330.5", "v230.5" ] ],
+    [ "ultra_tank:GND", "esp:GND.2", "black", [ "v22.3", "h-370.1", "v192.2" ] ],
+    [ "ultra_tank:TRIG", "esp:D5", "blue", [ "v12.7", "h-100.5", "v144.1" ] ],
+    [ "ultra_tank:ECHO", "esp:D18", "cyan", [ "v7.9", "h-129.7", "v120", "h-48", "v19.3" ] ],
+    [ "bzr:1", "esp:GND.2", "black", [ "v-9.6", "h-76.8", "v-115.2", "h-307.2", "v211.4" ] ],
+    [ "bzr:2", "esp:D23", "red", [ "h-48.4", "v-38.4" ] ],
+    [ "srv_door:GND", "esp:GND.1", "black", [ "h-48.4", "v-26" ] ],
+    [ "srv_door:V+", "esp:VIN", "red", [] ],
+    [ "srv_door:PWM", "esp:D25", "orange", [] ],
+    [ "srv_curtain:GND", "esp:GND.1", "black", [ "h-58", "v-141" ] ],
+    [ "srv_curtain:V+", "esp:VIN", "red", [] ],
+    [ "srv_curtain:PWM", "esp:D26", "yellow", [] ],
+    [ "srv_trash:GND", "esp:GND.1", "black", [ "h-29.2", "v-256" ] ],
+    [ "srv_trash:V+", "esp:VIN", "red", [] ],
+    [ "srv_trash:PWM", "esp:D27", "green", [] ],
+    [ "esp:D2", "r_light:1", "gold", [] ],
+    [ "r_light:2", "led_light:A", "gold", [] ],
+    [ "led_light:C", "esp:GND.2", "black", [ "v61.6", "h-657.6", "v355.4" ] ],
+    [ "esp:D12", "r_motion:1", "white", [] ],
+    [ "r_motion:2", "led_motion:A", "white", [] ],
+    [ "led_motion:C", "esp:GND.2", "black", [ "h-648", "v327" ] ],
+    [ "esp:RX2", "r_ac:1", "blue", [] ],
+    [ "r_ac:2", "led_ac:A", "blue", [] ],
+    [ "led_ac:C", "esp:GND.2", "black", [ "h-638.4", "v237" ] ],
+    [ "esp:TX2", "r_fan:1", "lime", [] ],
+    [ "r_fan:2", "led_fan:A", "lime", [] ],
+    [ "led_fan:C", "esp:GND.2", "black", [ "h-14.4", "v242.8", "h-624", "v-95.8" ] ],
+    [ "esp:D19", "r_tank:1", "cyan", [] ],
+    [ "r_tank:2", "led_tank:A", "cyan", [] ],
+    [ "led_tank:C", "esp:GND.2", "black", [ "v143.2", "h-605" ] ],
+    [ "esp:D33", "r_soil:1", "orange", [] ],
+    [ "r_soil:2", "led_soil:A", "orange", [] ],
+    [ "led_soil:C", "esp:GND.2", "black", [ "v72.4", "h-628.8", "v-105.4" ] ]
+  ],
+  "dependencies": {}
+}

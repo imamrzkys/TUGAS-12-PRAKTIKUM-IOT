@@ -1,0 +1,1 @@
+-DWEBSOCKETS_NETWORK_TYPE=5 -DSINRICPRO_NOSSL -DWiFiClient=NetworkClient -DWiFiServer=NetworkServer
